@@ -46,6 +46,38 @@ pipeline {
             }
         }
 
+        stage('Test Matrix') {
+            parallel {
+                stage('Python 3.10') {
+                    agent {
+                        docker { image 'python:3.10'; reuseNode true; args '-e HOME=/tmp' }
+                    }
+                    steps {
+                        sh 'pip install --user -r requirements.txt'
+                        sh 'python -m pytest test_app.py -q'
+                    }
+                }
+                stage('Python 3.11') {
+                    agent {
+                        docker { image 'python:3.11'; reuseNode true; args '-e HOME=/tmp' }
+                    }
+                    steps {
+                        sh 'pip install --user -r requirements.txt'
+                        sh 'python -m pytest test_app.py -q'
+                    }
+                }
+                stage('Python 3.12') {
+                    agent {
+                        docker { image 'python:3.12'; reuseNode true; args '-e HOME=/tmp' }
+                    }
+                    steps {
+                        sh 'pip install --user -r requirements.txt'
+                        sh 'python -m pytest test_app.py -q'
+                    }
+                }
+            }
+        }
+
         stage('Deploy') {
             when {
                 anyOf {
