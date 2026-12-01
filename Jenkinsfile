@@ -48,7 +48,10 @@ pipeline {
 
         stage('Deploy') {
             when {
-                branch 'main'
+                anyOf {
+                    branch 'main'
+                    changeRequest()
+                }
             }
             steps {
                 input message: 'Déployer en production ?', ok: 'Déployer'
